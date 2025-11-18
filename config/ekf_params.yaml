@@ -1,0 +1,33 @@
+ekf_fusion_node:
+  ros__parameters:
+    # Topic names
+    odom_topic: "/odom"
+    pose_topic: "/pose"
+    output_topic: "/ekf_pose"
+
+    # Process noise (propagation uncertainty)
+    # Lower values = trust odometry more
+    # Based on odom noise: linear=0.025 m/s, angular=0.01 rad/s, dt=0.05s
+    # Balanced tuning for both position and orientation
+    process_noise_x: 0.00002     # Balanced value
+    process_noise_y: 0.00002     # Balanced value
+    process_noise_theta: 0.00001 # Slightly trust odometry more for theta
+
+    # Measurement noise (pose measurement uncertainty)
+    # Lower values = trust pose measurements more
+    # Based on actual noise: xy=0.05m, theta=0.025rad
+    # Balanced between trusting measurements and filtering noise
+    measurement_noise_x: 0.0025    # 0.05^2 = 0.0025
+    measurement_noise_y: 0.0025    # 0.05^2 = 0.0025
+    measurement_noise_theta: 0.001  # Balanced: between 0.000625 and 0.0025
+
+    # Odometry queue settings
+    max_odom_queue_size: 100
+
+    # Advanced EKF settings
+    use_fej: true                    # Enable First-Estimates Jacobian for consistency
+    chi_square_threshold: 7.418      # Relaxed threshold for noisy measurements
+
+    # Initialization settings
+    init_from_origin: true           # Initialize at (0,0,0)
+    init_cov: 0.1                    # Initial covariance
